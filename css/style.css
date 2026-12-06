@@ -136,7 +136,8 @@ a { color: inherit; }
 .design-tile:hover img { transform: scale(1.04); }
 /* Phones and tablets can't hover, so the title shows as a label instead */
 @media (hover: none) {
-  .design-tile .tile-title, .photo-tile .tile-title { opacity: 1; inset: auto 0 0 0; padding: 10px 14px; font-size: 18px; place-items: start; text-align: left; }
+  .photo-tile .tile-title { display: none; }
+  .design-tile .tile-title { opacity: 1; inset: auto 0 0 0; padding: 10px 14px; font-size: 18px; place-items: start; text-align: left; }
 }
 
 /* Illustration gallery: columns + "rise from bottom" on scroll */
