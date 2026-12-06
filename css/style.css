@@ -126,17 +126,17 @@ a { color: inherit; }
 .design-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 1260px; margin: 0 auto; padding: 0 var(--gutter); }
 .design-tile { position: relative; display: block; aspect-ratio: 600 / 647; overflow: hidden; text-decoration: none; }
 .design-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
-.design-tile .tile-title {
+.design-tile .tile-title, .photo-tile .tile-title {
   position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center;
   background: var(--lilac); /* lavender #C7A9CF */
   font-family: var(--font-mono); font-weight: 600; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.15; color: var(--ink);
   opacity: 0; transition: opacity .3s ease;
 }
-.design-tile:hover .tile-title, .design-tile:focus-visible .tile-title { opacity: 1; }
+.design-tile:hover .tile-title, .design-tile:focus-visible .tile-title, .photo-tile:hover .tile-title { opacity: 1; }
 .design-tile:hover img { transform: scale(1.04); }
 /* Phones and tablets can't hover, so the title shows as a label instead */
 @media (hover: none) {
-  .design-tile .tile-title { opacity: 1; inset: auto 0 0 0; padding: 10px 14px; font-size: 18px; place-items: start; text-align: left; }
+  .design-tile .tile-title, .photo-tile .tile-title { opacity: 1; inset: auto 0 0 0; padding: 10px 14px; font-size: 18px; place-items: start; text-align: left; }
 }
 
 /* Illustration gallery: columns + "rise from bottom" on scroll */
@@ -145,6 +145,7 @@ a { color: inherit; }
 .gallery figure { margin: 0; }
 .gallery img { width: 100%; }
 .rise { opacity: 0; transform: translateY(60px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.rise { transition-delay: var(--d, 0s); }
 .rise.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .rise { opacity: 1; transform: none; transition: none; }
@@ -155,6 +156,7 @@ a { color: inherit; }
 .about-intro { padding: clamp(56px, 8vw, 110px) 0 clamp(48px, 6vw, 72px); }
 .about-intro .wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 6vw, 72px); align-items: center; }
 .about-intro img { width: 100%; max-width: 420px; margin: 0 auto; }
+.about-intro .hand-header { width: auto; max-width: 100%; margin: 0 0 20px; }
 .about-intro h1 { font-family: var(--font-head); font-weight: 700; color: var(--olive); font-size: clamp(28px, 3.1vw, 38px); line-height: 1.15; margin: 0 0 20px; }
 .about-intro p { margin: 0 0 24px; font-size: 16px; }
 .about-intro .squiggle-wrap { text-align: center; margin-top: clamp(40px, 6vw, 72px); }
@@ -172,7 +174,10 @@ a { color: inherit; }
 .photo-collage .right { display: grid; grid-template-rows: 314fr 320fr; gap: 18px; }
 .photo-collage .top { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .photo-collage .bottom { display: grid; grid-template-columns: 233fr 423fr 284fr; gap: 18px; }
-.photo-collage img { width: 100%; height: 100%; object-fit: cover; }
+.photo-collage img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+.photo-tile { position: relative; margin: 0; overflow: hidden; min-height: 0; }
+.photo-tile:hover img { transform: scale(1.04); }
+.photo-tile .tile-title { font-size: clamp(15px, 1.5vw, 20px); font-weight: 600; }
 
 /* ---------- Project pages ---------- */
 .project-intro { background: var(--cream); padding: clamp(48px, 6vw, 72px) 0; }
@@ -242,7 +247,9 @@ a { color: inherit; }
   .design-grid { grid-template-columns: 1fr; }
   .photo-collage { grid-template-columns: 1fr; }
   .photo-collage .bottom { grid-template-columns: 1fr 1fr; }
-  .photo-collage .bottom img:last-child { grid-column: span 2; }
+  .photo-collage .photo-tile { aspect-ratio: 4 / 3; }
+  .photo-collage > .photo-tile { aspect-ratio: 1 / 1; }
+  .photo-collage .bottom .photo-tile:last-child { grid-column: span 2; }
   .p-row.cols-3 { grid-template-columns: repeat(2, 1fr); }
   .p-row.cols-3.keep { grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .p-row.spaced { gap: 18px; padding: 0; }
