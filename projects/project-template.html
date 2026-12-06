@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Name — Kira Bliss</title>
+  <meta name="description" content="Project description.">
+  <!-- HIDDEN MODE: keeps search engines from listing the site. Delete this line at launch. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../images/footer-star.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,400;0,700;1,700&family=Karla:wght@400;500&family=Overpass+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="page-white" style="--accent: #F4ABAF">
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- Global header + menu: content lives in js/header.js -->
+  <header class="site-header" id="site-header"></header>
+  <script src="../js/header.js"></script>
+  <main id="main">
+
+    <!-- HOW TO USE: copy this file, rename it (e.g. loyal-sons.html), fill it in,
+         then add its file name as the "page" in js/projects-list.js.
+         Change the band color with --accent in the <body> tag above. -->
+    <section class="project-intro">
+      <div class="wrap">
+        <div>
+          <h1>Project Name</h1>
+          <p class="project-details">Client or context<br>Timeline: 2025</p>
+        </div>
+        <div>
+          <p>Project description goes here.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="p-block">
+      <!-- Make a folder for each project: images/projects/project-name/ -->
+      <div class="p-row cols-2">
+        <img src="../images/projects/project-name/image-01.jpg" alt="Describe the image">
+        <img src="../images/projects/project-name/image-02.jpg" alt="Describe the image">
+      </div>
+      <div class="p-row cols-3">
+        <img class="rise" src="../images/projects/project-name/image-03.jpg" alt="Describe the image" loading="lazy">
+        <img class="rise" src="../images/projects/project-name/image-04.jpg" alt="Describe the image" loading="lazy">
+        <img class="rise" src="../images/projects/project-name/image-05.jpg" alt="Describe the image" loading="lazy">
+      </div>
+      <!-- A single full-width image: -->
+      <div class="p-row">
+        <img class="rise" src="../images/projects/project-name/image-06.jpg" alt="Describe the image" loading="lazy">
+      </div>
+    </div>
+
+    <div class="center-squiggle"><img class="squiggle" src="../images/squiggle.png" alt="" width="300" height="32"></div>
+    <div class="polaroids"></div>
+  </main>
+  <!-- Global footer: content lives in js/footer.js -->
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="../js/footer.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

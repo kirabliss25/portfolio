@@ -1,0 +1,26 @@
+// ===========================================================
+//  DESIGN PAGE LIST: every tile on the Design page comes from here.
+//
+//  Each project has three parts:
+//    title: shows on the lavender hover
+//    image: the featured image, saved in  images/design/
+//    page:  its project page in the projects/ folder
+//           (leave it as "" until the page exists; the tile still
+//            shows but isn't clickable yet)
+//
+//  To add a project: copy one line, paste it where you want it
+//  in the order, and change the three parts. Keep the commas.
+//  Featured images look best at 1200 × 1294 px (same shape as the tiles).
+// ===========================================================
+window.PROJECTS = [
+  { title: "Underpass Mural",        image: "underpass-mural.jpg",    page: "" },
+  { title: "Loyal Sons Barber Shop", image: "loyal-sons.jpg",         page: "" },
+  { title: "Girls Rock! Des Moines", image: "girls-rock-dsm.jpg",     page: "" },
+  { title: "We Love Our People",     image: "we-love-our-people.jpg", page: "" },
+  { title: "Black Magic Tattoo",     image: "black-magic-tattoo.jpg", page: "" },
+  { title: "Disco Mural",            image: "disco-mural.jpg",        page: "" },
+  { title: "The Pet Project",        image: "the-pet-project.jpg",    page: "" },
+  { title: "Blissful Habits",        image: "blissful-habits.jpg",    page: "blissful-habits.html" },
+  { title: "Dakota Treat Cat",       image: "dakota-treat-cat.jpg",   page: "" },
+  { title: "Callum’s ABCs",          image: "callums-abcs.jpg",       page: "" },
+];
