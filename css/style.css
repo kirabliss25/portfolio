@@ -103,7 +103,7 @@ a { color: inherit; }
 .site-footer { background: var(--olive); padding: 40px 0 48px; text-align: center; }
 .footer-star { width: 120px; margin: 0 auto 6px; transition: transform .6s ease; }
 .site-footer:hover .footer-star { transform: rotate(20deg); }
-.footer-name { font-family: var(--font-head); font-weight: 700; font-size: 30px; letter-spacing: .02em; margin: 0 0 14px; }
+.footer-name { font-family: var(--font-mono); font-weight: 700; font-size: 30px; letter-spacing: .02em; margin: 0 0 14px; }
 .footer-meta { font-family: var(--font-mono); font-size: 13px; font-weight: 600; letter-spacing: .06em; margin: 0 0 6px; }
 .socials { display: flex; justify-content: center; gap: 12px; margin-top: 22px; list-style: none; padding: 0; }
 .socials a {
