@@ -1,0 +1,5 @@
+# HIDDEN MODE: asks search engines not to crawl. At launch, change to:
+# User-agent: *
+# Allow: /
+User-agent: *
+Disallow: /
