@@ -5,8 +5,11 @@
 //    title: shows on the lavender hover
 //    image: the featured image, saved in  images/design/
 //    page:  its project page in the projects/ folder
-//           (leave it as "" until the page exists; the tile still
-//            shows but isn't clickable yet)
+//           (leave it as "" until the page exists; the tile stays
+//            hidden until you fill this in)
+//
+//  To hide a finished project for a while (e.g. waiting on client
+//  permission), add  hidden: true  to its line.
 //
 //  To add a project: copy one line, paste it where you want it
 //  in the order, and change the three parts. Keep the commas.
