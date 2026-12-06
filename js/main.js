@@ -3,7 +3,8 @@
 // 1a) Design page: builds the tiles from js/projects-list.js
 const designEl = document.querySelector("[data-design-grid]");
 if (designEl && window.PROJECTS) {
-  window.PROJECTS.forEach(({ title, image, page }) => {
+  // Skips projects with no page yet, and any marked hidden: true
+  window.PROJECTS.filter((p) => p.page && !p.hidden).forEach(({ title, image, page }) => {
     const tile = document.createElement(page ? "a" : "div");
     tile.className = "design-tile";
     if (page) tile.href = "projects/" + page;
