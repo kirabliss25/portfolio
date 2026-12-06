@@ -28,6 +28,6 @@ const NAV = [
   }).join("");
 
   el.innerHTML = `
-    <a class="logo" href="${root}index.html"><img src="${root}images/logo.png" alt="Kira Bliss" width="421" height="109"></a>
+    <a class="logo" href="${root}index.html"><img src="${root}images/logo.gif" alt="Kira Bliss" width="421" height="109"></a>
     <nav class="nav" aria-label="Main"><ul>${items}</ul></nav>`;
 })();
