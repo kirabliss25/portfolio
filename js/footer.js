@@ -16,7 +16,7 @@ const FOOTER = {
   if (!el) return;
 
   // Finds the images folder correctly from any page, including pages inside /projects/
-  const star = new URL("../images/footer-star.png", document.currentScript.src).href;
+  const star = new URL("../images/footer-star.gif", document.currentScript.src).href;
   const year = new Date().getFullYear();
 
   el.innerHTML = `
