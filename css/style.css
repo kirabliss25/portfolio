@@ -117,6 +117,7 @@ a { color: inherit; }
 .page-white main { background: var(--white); }
 .page-head { background: var(--white); padding: 0 0 clamp(40px, 6vw, 64px); text-align: center; }
 .page-head .hand-header { margin: 0 auto; height: clamp(48px, 6vw, 74px); }
+.page-head .hand-header.design-title { height: clamp(64px, 8vw, 100px); width: auto; }
 .page-head h1 { margin: 0; }
 .page-title { font-family: var(--font-head); font-weight: 700; font-size: clamp(32px, 4vw, 48px); line-height: 1.2; margin: 0 0 16px; }
 .section { padding: 0 0 clamp(64px, 8vw, 96px); }
