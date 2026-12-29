@@ -9,7 +9,6 @@ const NAV = [
   { label: "Design", file: "design.html" },
   { label: "Illustration", file: "illustration.html" },
   { label: "About", file: "about.html" },
-  { label: "Contact", file: "contact.html" },
 ];
 
 (function () {
