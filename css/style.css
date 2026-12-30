@@ -127,23 +127,24 @@ a { color: inherit; }
 .design-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 1260px; margin: 0 auto; padding: 0 var(--gutter); }
 .design-tile { position: relative; display: block; aspect-ratio: 600 / 647; overflow: hidden; text-decoration: none; }
 .design-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
-.design-tile .tile-title, .photo-tile .tile-title {
+.design-tile .tile-title, .photo-tile .tile-title, .collection-tile .tile-title {
   position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center;
   background: var(--lilac); /* lavender #C7A9CF */
   font-family: var(--font-mono); font-weight: 600; font-size: clamp(18px, 2vw, 28px); line-height: 1.15; color: var(--ink);
   opacity: 0; transition: opacity .3s ease;
 }
-.design-tile:hover .tile-title, .design-tile:focus-visible .tile-title, .photo-tile:hover .tile-title { opacity: 1; }
+.design-tile:hover .tile-title, .design-tile:focus-visible .tile-title, .photo-tile:hover .tile-title,
+.collection-tile:hover .tile-title, .collection-tile:focus-visible .tile-title { opacity: 1; }
 .design-tile:hover img { transform: scale(1.04); }
 /* Phones and tablets can't hover, so the title shows as a label instead */
 @media (hover: none) {
   .photo-tile .tile-title { display: none; }
-  .design-tile .tile-title { opacity: 1; inset: auto 0 0 0; padding: 10px 14px; font-size: 18px; place-items: start; text-align: left; }
+  .design-tile .tile-title, .collection-tile .tile-title { opacity: 1; inset: auto 0 0 0; padding: 10px 14px; font-size: 18px; place-items: start; text-align: left; }
 }
 
 /* Illustration gallery: columns + "rise from bottom" on scroll */
-.gallery { display: flex; gap: 26px; align-items: flex-start; max-width: 1360px; margin: 0 auto; padding: 0 var(--gutter); }
-.gallery-col { flex: 1; display: flex; flex-direction: column; gap: 26px; min-width: 0; }
+.gallery { display: flex; gap: 14px; align-items: flex-start; max-width: calc(1190px + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+.gallery-col { flex: 1; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .gallery figure { margin: 0; }
 .gallery img { width: 100%; }
 .rise { opacity: 0; transform: translateY(60px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
@@ -153,6 +154,18 @@ a { color: inherit; }
   .rise { opacity: 1; transform: none; transition: none; }
   * { scroll-behavior: auto !important; }
 }
+
+/* Illustration page: collections (lavender hover tiles) + gallery */
+.mono-title { font-family: var(--font-mono); font-weight: 700; text-transform: uppercase; font-size: clamp(20px, 2.4vw, 30px); letter-spacing: .06em; line-height: 1.3; margin: 0 0 16px; text-align: center; }
+.art-intro { background: var(--cream); padding: clamp(56px, 7vw, 100px) 0 clamp(64px, 9vw, 130px); }
+.collections { max-width: calc(1190px + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); text-align: center; }
+.art-intro .mono-intro { max-width: 44em; }
+.collection-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: clamp(40px, 5vw, 72px); }
+.collection-tile { position: relative; display: grid; place-items: center; width: calc((100% - 32px) / 3); aspect-ratio: 462 / 497; background: var(--white); overflow: hidden; text-decoration: none; }
+.collection-tile img { height: 78%; width: auto; max-width: 78%; object-fit: contain; transition: transform .6s ease; }
+.collection-tile:hover img { transform: scale(1.05); }
+.gallery-section { background: var(--white); padding: clamp(56px, 7vw, 100px) 0 clamp(64px, 8vw, 110px); }
+.gallery-section .mono-title { margin-bottom: clamp(40px, 5vw, 70px); }
 
 /* ---------- About ---------- */
 .about-intro { padding: clamp(56px, 8vw, 110px) 0 clamp(48px, 6vw, 72px); }
@@ -208,6 +221,17 @@ a { color: inherit; }
 .center-squiggle { text-align: center; padding-top: clamp(48px, 7vw, 80px); }
 .center-squiggle .squiggle { margin: 0 auto; }
 
+/* Rows for the project pages: 4 and 5 across, and a text note */
+.p-row.cols-4 { grid-template-columns: repeat(4, 1fr); gap: 13px; }
+.p-row.cols-5 { grid-template-columns: repeat(5, 1fr); }
+.p-row.loose { gap: clamp(10px, 1.6vw, 24px); }
+.note { background: var(--cream); padding: clamp(48px, 6vw, 72px) 0; margin-top: clamp(40px, 5vw, 64px); }
+.note .inner { max-width: 1260px; margin: 0 auto; padding: 0 var(--gutter); }
+.note-text { max-width: 760px; margin-left: clamp(0px, 7vw, 100px); }
+.note h2 { font-family: var(--font-mono); font-weight: 700; font-size: 16px; letter-spacing: .04em; margin: 0 0 14px; }
+.note p { font-size: 15px; line-height: 1.75; margin: 0; }
+.p-block.after-note { padding-top: clamp(48px, 6vw, 80px); padding-bottom: clamp(64px, 8vw, 100px); }
+
 /* Contact form */
 .contact-form { max-width: 620px; margin: 0 auto; display: grid; gap: 20px; text-align: left; }
 .contact-form label { font-family: var(--font-mono); font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; display: block; margin-bottom: 6px; }
@@ -254,6 +278,8 @@ a { color: inherit; }
   .photo-collage > .photo-tile { aspect-ratio: 1 / 1; }
   .photo-collage .bottom .photo-tile:last-child { grid-column: span 2; }
   .p-row.cols-3 { grid-template-columns: repeat(2, 1fr); }
+  .p-row.cols-4, .p-row.cols-5 { grid-template-columns: repeat(2, 1fr); }
+  .collection-tile { width: calc((100% - 16px) / 2); }
   .p-row.cols-3.keep { grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .p-row.spaced { gap: 18px; padding: 0; }
   .p-row.feature { grid-template-columns: 1fr; }
