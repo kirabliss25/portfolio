@@ -24,14 +24,26 @@
       <!-- Swap for your animated GIF: images/illustration.gif -->
       <h1><img class="hand-header" src="images/illustration-header.gif" alt="Illustration" width="376" height="73"></h1>
     </section>
-    <section class="section">
-      <!-- The gallery fills itself from js/gallery-list.js -->
+
+    <!-- Collections: tiles fill themselves from js/collections-list.js -->
+    <section class="art-intro">
+      <div class="collections">
+        <h2 class="mono-title">Art I make for the love of it</h2>
+        <p class="mono-intro">Consider this a home for all my favorite personal pieces. While I mostly explore digital illustration, I love playing around with physical mixed media from time to time!</p>
+        <div class="collection-grid" data-collections></div>
+      </div>
+    </section>
+
+    <!-- Gallery: fills itself from js/gallery-list.js -->
+    <section class="gallery-section">
+      <h2 class="mono-title">Gallery of Goodies</h2>
       <div class="gallery" data-gallery></div>
     </section>
   </main>
   <!-- Global footer: content lives in js/footer.js -->
   <footer class="site-footer" id="site-footer"></footer>
   <script src="js/footer.js"></script>
+  <script src="js/collections-list.js"></script>
   <script src="js/gallery-list.js"></script>
   <script src="js/main.js"></script>
 </body>
