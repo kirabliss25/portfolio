@@ -16,8 +16,8 @@
 // ===========================================================
 window.COLLECTIONS = [
   { title: "Peachtober 2025", image: "peachtober-2025.jpg", page: "peachtober-2025.html" },
-  // Example for the next one (remove the // at the start of the line to use it):
-  // { title: "Collection Name", image: "collection-name.jpg", page: "collection-name.html" },
+  { title: "Kawafitober 2026", image: "kawafitober-2026.jpg", page: "kawafitober-2026.html" },
+  { title: "Peachtober 2023", image: "peachtober-2023.jpg", page: "peachtober-2023.html" },
 ];
 
 // ---------- Nothing to edit below this line ----------
