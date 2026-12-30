@@ -15,8 +15,8 @@
 //  Tile images look best around 900 × 1100 px (a bit taller than wide).
 // ===========================================================
 window.COLLECTIONS = [
-  { title: "Peachtober 2025", image: "peachtober-2025.jpg", page: "peachtober-2025.html" },
   { title: "Kawafitober 2026", image: "kawafitober-2026.jpg", page: "kawafitober-2026.html" },
+  { title: "Peachtober 2025", image: "peachtober-2025.jpg", page: "peachtober-2025.html" },
   { title: "Peachtober 2023", image: "peachtober-2023.jpg", page: "peachtober-2023.html" },
 ];
 
