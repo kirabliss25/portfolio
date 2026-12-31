@@ -24,6 +24,6 @@ window.PROJECTS = [
   { title: "Disco Mural",                       image: "disco-mural.jpg",          page: "" },
   { title: "The Pet Project",                   image: "the-pet-project.jpg",      page: "" },
   { title: "Blissful Habits",                   image: "blissful-habits.gif",      page: "blissful-habits.html" },
-  { title: "Pet Packaging & Illustrations",     image: "pet-packaging.gif",        page: "pet-packaging.html" },
   { title: "Callum’s ABCs",                     image: "callums-abcs.jpg",         page: "callums-abcs.html" },
+  { title: "Pet Packaging & Illustrations",     image: "pet-packaging.gif",        page: "pet-packaging.html" },
 ];
