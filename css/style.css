@@ -293,6 +293,9 @@ a { color: inherit; }
 /* inset: images narrower than the row, centered (set the width with style="--w: 60%") */
 .p-row.inset { align-items: center; }
 .p-row.inset img { width: var(--w, 70%); height: auto; margin: 0 auto; }
+/* pair: pulls two side-by-side images toward the middle (the space between them is the row's gap) */
+.p-row.inset.pair img:first-child { margin-right: 0; }
+.p-row.inset.pair img:last-child { margin-left: 0; }
 /* circles: three round portraits spaced out */
 .p-row.circles { grid-template-columns: repeat(3, 22.1%); justify-content: space-between; padding: 0 7%; }
 /* split: two images at custom widths (style="--cols: 882fr 548fr"), with an optional stack on the right */
