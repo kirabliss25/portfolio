@@ -286,3 +286,21 @@ a { color: inherit; }
   .gallery { gap: 14px; }
   .gallery-col { gap: 14px; }
 }
+
+/* Extra rows for the Pet Packaging, Callum's ABCs and WDMural pages */
+.p-row.cols-1 { grid-template-columns: 1fr; }
+.p-row.gap-lg { margin-bottom: clamp(28px, 5vw, 72px); }
+/* inset: images narrower than the row, centered (set the width with style="--w: 60%") */
+.p-row.inset { align-items: center; }
+.p-row.inset img { width: var(--w, 70%); height: auto; margin: 0 auto; }
+/* circles: three round portraits spaced out */
+.p-row.circles { grid-template-columns: repeat(3, 22.1%); justify-content: space-between; padding: 0 7%; }
+/* split: two images at custom widths (style="--cols: 882fr 548fr"), with an optional stack on the right */
+.p-row.split { grid-template-columns: var(--cols, 1fr 1fr); align-items: stretch; }
+.p-row.split .side { display: grid; grid-template-rows: 221fr 258fr; gap: 12px; padding: 0 13%; }
+@media (max-width: 760px) {
+  .p-row.inset img { width: min(100%, calc(var(--w, 70%) * 1.6)); }
+  .p-row.circles { padding: 0 4%; grid-template-columns: repeat(3, 24%); }
+  .p-row.split.stack-mobile { grid-template-columns: 1fr; }
+  .p-row.split .side { padding: 0; }
+}
