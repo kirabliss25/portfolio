@@ -14,10 +14,9 @@
   <link rel="stylesheet" href="css/style.css">
   <style>
     .hello-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-    .hello-btn, .hello-copy { font-family: "Overpass Mono", monospace; font-size: 1rem; cursor: pointer; }
-    .hello-btn { background: #F36530; color: #232323; border: 2px solid #F36530; border-radius: 999px; padding: 12px 28px; font-weight: 700; }
+    .hello-btn { font-family: "Overpass Mono", monospace; font-size: 1rem; cursor: pointer; }
+    .hello-btn { background: #F36530; color: #232323; border: 2px solid #F36530; border-radius: 0; padding: 12px 28px; font-weight: 700; }
     .hello-btn:hover { background: #F4ABAF; border-color: #F4ABAF; }
-    .hello-copy { background: none; border: 0; color: #232323; text-decoration: underline; padding: 12px 0; }
     .hello-status { min-height: 1.5em; user-select: all; }
   </style>
 </head>
@@ -39,7 +38,6 @@
           <p>Now accepting cat memes, dog pics, and blurry photos of frogs!</p>
           <div class="hello-row">
             <button type="button" class="hello-btn" id="say-hello">Say Hello</button>
-            <button type="button" class="hello-copy" id="copy-email">Copy email</button>
           </div>
           <p class="hello-status" id="hello-status" role="status"></p>
         </div>
@@ -87,9 +85,6 @@
       var email = ['kirabliss25', 'gmail.com'].join(String.fromCharCode(64));
       var status = document.getElementById('hello-status');
       document.getElementById('say-hello').addEventListener('click', function () {
-        window.location.href = 'mail' + 'to:' + email;
-      });
-      document.getElementById('copy-email').addEventListener('click', function () {
         function show() { status.textContent = email; }
         if (!navigator.clipboard) { show(); return; }
         navigator.clipboard.writeText(email).then(function () { status.textContent = 'Email copied!'; }, show);
