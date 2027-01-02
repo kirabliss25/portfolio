@@ -139,7 +139,7 @@ a { color: inherit; }
 /* Phones and tablets can't hover, so the title shows as a label instead */
 @media (hover: none) {
   .photo-tile .tile-title { display: none; }
-  .design-tile .tile-title, .collection-tile .tile-title { opacity: 1; inset: auto 0 0 0; padding: 10px 14px; font-size: 18px; place-items: start; text-align: left; }
+  .design-tile .tile-title, .collection-tile .tile-title { opacity: 1; inset: auto 0 0 0; padding: 10px 14px; font-family: var(--font-body); font-weight: 500; font-size: 16px; line-height: 1.35; place-items: start; text-align: left; }
 }
 
 /* Illustration gallery: columns + "rise from bottom" on scroll */
@@ -284,7 +284,15 @@ a { color: inherit; }
   }
   .p-row.cols-3 { grid-template-columns: repeat(2, 1fr); }
   .p-row.cols-4, .p-row.cols-5 { grid-template-columns: repeat(2, 1fr); }
-  .collection-tile { width: calc((100% - 16px) / 2); }
+  /* Illustration collections: one per row, full art, lavender caption bar underneath */
+  .collection-grid .collection-tile { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 420px; aspect-ratio: auto; }
+  .collection-grid .collection-tile img { width: 78%; height: auto; margin: 11% 0; }
+  .collection-grid .collection-tile:hover img { transform: none; }
+  .collection-grid .collection-tile .tile-title {
+    display: block; position: static; align-self: stretch; opacity: 1; padding: 10px 14px; text-align: left;
+    font-family: var(--font-body); font-weight: 500; font-size: 16px; line-height: 1.35;
+  }
+  .mono-title { text-wrap: balance; }
   .p-row.cols-3.keep { grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .p-row.spaced { gap: 18px; padding: 0; }
   .p-row.feature { grid-template-columns: 1fr; }
