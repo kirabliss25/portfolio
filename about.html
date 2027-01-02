@@ -12,6 +12,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,400;0,700;1,700&family=Karla:wght@400;500&family=Overpass+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    .hello-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .hello-btn, .hello-copy { font-family: "Overpass Mono", monospace; font-size: 1rem; cursor: pointer; }
+    .hello-btn { background: #F36530; color: #232323; border: 2px solid #F36530; border-radius: 999px; padding: 12px 28px; font-weight: 700; }
+    .hello-btn:hover { background: #F4ABAF; border-color: #F4ABAF; }
+    .hello-copy { background: none; border: 0; color: #232323; text-decoration: underline; padding: 12px 0; }
+    .hello-status { min-height: 1.5em; user-select: all; }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -28,7 +36,12 @@
           <h1>I’m Kira Bliss, a Midwest based graphic designer, illustrator, and muralist!</h1>
           <p>I have a deep love for color, detail, and the little things that make a design feel just right. My goal is simple: to create work that sparks joy, tells a story, and encourages connection. With a Bachelor of Fine Arts in Graphic Design from Iowa State University, my work brings brands and spaces to life through digital illustration, web design, and large-scale mural painting. Outside of bringing personal creative ideas to life, I work full-time as a graphic designer at <a class="text-link" href="https://p7design.com/" target="_blank" rel="noopener">Project7 Design</a>.</p>
           <p>When I’m not at my desk, you can find me learning the rules to a new board game, frolfing, dancing, or curled up with a good book!</p>
-          <p> Now accepting cat memes, dog pics, and blurry photos of frogs: kirabliss25@gmail.com</p>
+          <p>Now accepting cat memes, dog pics, and blurry photos of frogs!</p>
+          <div class="hello-row">
+            <button type="button" class="hello-btn" id="say-hello">Say Hello</button>
+            <button type="button" class="hello-copy" id="copy-email">Copy email</button>
+          </div>
+          <p class="hello-status" id="hello-status" role="status"></p>
         </div>
       </div>
     </section>
@@ -68,5 +81,20 @@
   <footer class="site-footer" id="site-footer"></footer>
   <script src="js/footer.js"></script>
   <script src="js/main.js"></script>
+  <script>
+    // Email is split up so simple spam bots can't read it from the page code
+    (function () {
+      var email = ['kirabliss25', 'gmail.com'].join(String.fromCharCode(64));
+      var status = document.getElementById('hello-status');
+      document.getElementById('say-hello').addEventListener('click', function () {
+        window.location.href = 'mail' + 'to:' + email;
+      });
+      document.getElementById('copy-email').addEventListener('click', function () {
+        function show() { status.textContent = email; }
+        if (!navigator.clipboard) { show(); return; }
+        navigator.clipboard.writeText(email).then(function () { status.textContent = 'Email copied!'; }, show);
+      });
+    })();
+  </script>
 </body>
 </html>
